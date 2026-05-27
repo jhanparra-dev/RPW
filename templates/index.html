@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Balanceo de Línea - RPW</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Balanceo de Línea por Método RPW</h1>
+
+    <form method="POST">
+
+        <label>Tiempo de ciclo deseado:</label>
+        <input type="number" name="tiempo_ciclo" required min="1">
+
+        <h2>Tiempos de las tareas</h2>
+
+        <div class="grid">
+            {% for i in range(1, 11) %}
+            <div>
+                <label>T{{ i }}</label>
+                <input type="number" name="tiempo_{{ i }}" required min="1">
+            </div>
+            {% endfor %}
+        </div>
+
+        <h2>Relaciones de precedencia</h2>
+
+        <p class="ayuda">
+            Escribe las precedencias separadas por coma.  
+            Ejemplo: T1-T3, T2-T4, T3-T5
+        </p>
+
+        <textarea name="precedencias" rows="4" placeholder="T1-T3, T2-T4, T3-T5"></textarea>
+
+        <button type="submit">Balancear línea</button>
+
+    </form>
+</div>
+
+</body>
+</html>

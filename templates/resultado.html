@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado RPW</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+    <script type="module">
+        import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Resultado del Balanceo de Línea</h1>
+
+    <p><strong>Tiempo de ciclo:</strong> {{ tiempo_ciclo }}</p>
+
+    <h2>Diagrama de precedencias</h2>
+
+    <div class="diagrama">
+        <pre class="mermaid">
+graph LR
+{% for anterior, posterior in precedencias %}
+    {{ anterior }}["{{ anterior }}"] --> {{ posterior }}["{{ posterior }}"]
+{% endfor %}
+        </pre>
+    </div>
+
+    <h2>Tiempos y pesos RPW</h2>
+
+    <table>
+        <tr>
+            <th>Tarea</th>
+            <th>Tiempo</th>
+            <th>Peso posicional RPW</th>
+        </tr>
+
+        {% for tarea, tiempo in tareas.items() %}
+        <tr>
+            <td>{{ tarea }}</td>
+            <td>{{ tiempo }}</td>
+            <td>{{ pesos[tarea] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Asignación de estaciones</h2>
+
+    <table>
+        <tr>
+            <th>Estación</th>
+            <th>Tareas asignadas</th>
+            <th>Tiempo usado</th>
+            <th>Tiempo ocioso</th>
+        </tr>
+
+        {% for estacion in estaciones %}
+        <tr>
+            <td>{{ estacion.numero }}</td>
+            <td>{{ estacion.tareas | join(", ") }}</td>
+            <td>{{ estacion.tiempo_usado }}</td>
+            <td>{{ estacion.tiempo_ocioso }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/" class="btn-volver">Volver</a>
+</div>
+
+</body>
+</html>
